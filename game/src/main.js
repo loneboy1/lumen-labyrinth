@@ -37,6 +37,14 @@ world.setBest(readBest());
 // Debug hook for local play-testing (read-only state inspection).
 window.__world = world;
 
+// Auto-pause when the tab is hidden, so a stray click away never costs a life.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && world.state.screen === SCREEN_PLAY) {
+    world.state.screen = SCREEN_PAUSED;
+    announce('Paused');
+  }
+});
+
 function announce(text) { status.textContent = text; }
 
 function onAction(action) {
